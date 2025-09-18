@@ -1,0 +1,36 @@
+# heidisql-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "heidisql-chart.fullname" . }}
+  labels:
+    {{- include "heidisql-chart.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "heidisql-chart.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "heidisql-chart.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: heidisql
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 5901 # VNC port
+          env:
+            - name: VNC_PASSWORD
+              value: {{ .Values.vnc.password | quote }}
+            # Example env vars to auto-connect HeidiSQL to a database
+            # These can vary based on the VNC image, check its documentation
+            - name: DB_HOST
+              value: {{ .Values.database.hostname | quote }}
+            - name: DB_PORT
+              value: {{ .Values.database.port | quote }}

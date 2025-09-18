@@ -1,0 +1,20 @@
+# heidisql-chart/values.yaml
+replicaCount: 1
+
+image:
+  repository: tsari/heidisql
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP  # Or LoadBalancer for external access (less secure)
+  port: 5901       # Port for VNC
+
+vnc:
+  password: "your-vnc-password"
+
+# Optional: Configuration for connecting to a database
+# This is an example for a MariaDB running in the same cluster
+database:
+  hostname: "my-mariadb-service"
+  port: "3306"

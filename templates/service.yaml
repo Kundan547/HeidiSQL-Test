@@ -1,0 +1,16 @@
+# heidisql-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "heidisql-chart.fullname" . }}
+  labels:
+    {{- include "heidisql-chart.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: 5901 # The container's internal VNC port
+      protocol: TCP
+      name: vnc
+  selector:
+    {{- include "heidisql-chart.selectorLabels" . | nindent 4 }}
